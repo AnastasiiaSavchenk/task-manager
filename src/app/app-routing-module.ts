@@ -1,7 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+import { Home } from './components/home/home';
+import { TaskListComponent } from './components/task-list/task-list';
+import { TaskFormComponent } from './components/task-form/task-form';
+
+const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'tasks', component: TaskListComponent },
+  { path: 'tasks/new', component: TaskFormComponent },
+  { path: 'tasks/edit/:id', component: TaskFormComponent },
+  { path: '**', redirectTo: '' }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
